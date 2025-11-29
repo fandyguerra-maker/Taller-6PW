@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Solucion Taller 6">
+    <meta name="Author" content="Fandy Guerra Jaraba">
+    <title>Gestión de Mascotas y Dueños</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <script src="../js/Script.js"></script>
+</head>
+<body>
+    <nav class="menu-principal">
+        <div class="logo">
+            <img src="../recursos/imagenes/ImgMascotas.jpeg" alt="ImgMascotas">
+            <h1>Gestión de Mascotas</h1>
+        </div>
+        <ul class="menu-opciones">
+            <li><a href="#" onclick="mostrarSeccion('gestion-duenos')">Gestión de Dueños</a></li>
+            <li><a href="#" onclick="mostrarSeccion('gestion-mascotas')">Gestión de Mascotas</a></li>
+            <li><a href="#" onclick="mostrarSeccion('listado')">Listado Mascotas-Dueños</a></li>
+        </ul>
+    </nav>
+
+    <section id="gestion-duenos" class="seccion activa">
+        <div class="contenedor">
+            <h2>Gestión de Dueños</h2>
+            <form id="form-dueno">
+                <div class="campo">
+                    <label for="id-dueno">ID del Dueño*</label>
+                    <input type="number" id="id-dueno" placeholder="Ej: 123" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="nombre-dueno">Nombre Completo*</label>
+                    <input type="text" id="nombre-dueno" placeholder="Solo letras" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="correo-dueno">Correo Electrónico*</label>
+                    <input type="email" id="correo-dueno" placeholder="ejemplo@correo.com" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="telefono-dueno">Teléfono (Opcional)</label>
+                    <input type="tel" id="telefono-dueno" placeholder="8-15 dígitos">
+                </div>
+                
+                <div class="campo">
+                    <label for="direccion-dueno">Dirección (Opcional)</label>
+                    <input type="text" id="direccion-dueno" placeholder="Dirección completa">
+                </div>
+                
+                <button type="submit" class="btn-guardar">Guardar Dueño</button>
+            </form>
+            
+            <div id="mensaje-dueno" class="mensaje"></div>
+        </div>
+    </section>
+
+    <section id="gestion-mascotas" class="seccion">
+        <div class="contenedor">
+            <h2>Gestión de Mascotas</h2>
+            <form id="form-mascota">
+                <div class="campo">
+                    <label for="id-mascota">ID de la Mascota*</label>
+                    <input type="number" id="id-mascota" placeholder="Ej: 456" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="nombre-mascota">Nombre de la Mascota*</label>
+                    <input type="text" id="nombre-mascota" placeholder="Solo letras" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="tipo-mascota">Tipo de Mascota*</label>
+                    <select id="tipo-mascota" required>
+                        <option value="">Selecciona un tipo</option>
+                        <option value="perro">Perro</option>
+                        <option value="gato">Gato</option>
+                        <option value="ave">Ave</option>
+                        <option value="reptil">Reptil</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                
+                <div class="campo">
+                    <label for="fecha-nacimiento">Fecha de Nacimiento*</label>
+                    <input type="date" id="fecha-nacimiento" required>
+                </div>
+                
+                <div class="campo">
+                    <label for="dueno-asignado">Dueño Asignado*</label>
+                    <select id="dueno-asignado" required>
+                        <option value="">Selecciona un dueño</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-guardar">Guardar Mascota</button>
+            </form>
+            
+            <div id="mensaje-mascota" class="mensaje"></div>
+        </div>
+    </section>
+
+    <section id="listado" class="seccion">
+        <div class="contenedor">
+            <h2>Listado de Mascotas con sus Dueños</h2>
+            <div id="tabla-mascotas"></div>
+        </div>
+    </section>
+
+    
+</body>
+</html>
